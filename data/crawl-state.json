@@ -1,151 +1,151 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-28T20:05:24.187Z",
+  "generatedAt": "2026-11-29T07:29:41.610Z",
   "status": "success",
   "sources": {
     "telegram-faq": {
       "items": 120,
-      "hash": "799a12e3d2c2e211d069a7ca9eaa2450afe5c1af9abf9afb088cd947a35ad51c"
+      "hash": "f78cb0d210b5947d2440d8e31e7bb875d8fb770ef8bb4abc68a75f076f3aef5c"
     },
     "telegram-faq-spam": {
       "items": 8,
-      "hash": "0b44de7b2e3a2b8d7852974ea9cbc7bb095e7f2f300899af9d1f8fa205b48f63"
+      "hash": "3700d05f0c2049d7625bdaeff2a7cffa5d1b24e1903dc36d4e2f561269f22b4b"
     },
     "telegram-faq-premium": {
       "items": 44,
-      "hash": "229847a393ed177973a6d03bde4c6e4249fb8c255c0c12fc029d050874750e9d"
+      "hash": "63b9884b9c65b712bde737b221171633ac499f604fe92837d39bd688e3727cd6"
     },
     "telegram-faq-channels": {
       "items": 8,
-      "hash": "6db130547f25b150ca772825510051cb50d5b02aee68e361a92628f0321a947f"
+      "hash": "a0e83d4f36569963eccfac5b761067e0bb851d8bb1a8c8ab9637421a388bf280"
     },
     "telegram-privacy": {
       "items": 65,
-      "hash": "9f7eb77243c7f766a3117e11b5378ae4e44ee131632069dcb8fd2a9526c0b3cd"
+      "hash": "4b7c19fbb91eb6a5f320f10c9bd0ca662b683ebc139d9f2af7555f835e248aee"
     },
     "telegram-tos": {
       "items": 29,
-      "hash": "ca5c24ad4ff1696c06829c861147c41223244264653adb8fbf92da5c26e4a293"
+      "hash": "24faa8b89e8638b3646dcafbab19d32c0938d66ef99235d7e144c687c067379c"
     },
     "telegram-tos-stars": {
       "items": 24,
-      "hash": "153f596cd9988988115f215fdfbb30a8cef63c8d14d0b3b90200f3fa1f5fd1bf"
+      "hash": "7a1805594197a305292b3a0e49baaeb4b4e5ef744b5adb1f27f97b20efe16a56"
     },
     "telegram-tos-business": {
       "items": 24,
-      "hash": "9ef8a283b0400e00ffa6b94760550806668b32a91720520cbcaa4c88bc62a6f1"
+      "hash": "5d9d44c8467f90e0408eb83d9dd1c9902e5c5255413d7a4699f4b59c919ba935"
     },
     "telegram-tos-bots": {
       "items": 19,
-      "hash": "62fda353b22bc6480f6ced5e51c0616f02c1dd3ce4d19a467b76523d1625a011"
+      "hash": "0b3aac3dc24d7846d065878108b53efd95b5a13b787c82d469bc83e06e9fadcb"
     },
     "telegram-tos-mini-apps": {
       "items": 9,
-      "hash": "a70b2c24d01999841749ef1880c397e80a63585f299b7f8361806dd4d82a8ca5"
+      "hash": "1023aba89ad01c615330bb2b67df4d43b7448ea534391469a886bbc59949d875"
     },
     "telegram-tos-content-creators": {
       "items": 26,
-      "hash": "b74360d0ad56f69b789998f1b844e7d3c8ca219c866a345807d87fdfe2f66a3d"
+      "hash": "82241ad24bed75c4b736de20fda254ef66a97029bd1b5fac68740feec582caab"
     },
     "telegram-tos-content-licensing": {
       "items": 4,
-      "hash": "14d046ccab3542bbe49be7da0f8252d926c8c54c8266d11be453a212db4e9768"
+      "hash": "3ba8cb01316f7ceeefa622645f6b4e5b54b6baeef51ed4918751aa82a32df72e"
     },
     "telegram-tos-eu-dsa": {
       "items": 13,
-      "hash": "ee8a6a78f59b0f62471e1cb33f1a9b3753ee2a3541ed9ba5021793b8036fd79f"
+      "hash": "883546077eadfa890ca2e058b9a1d1680f292dc3b5f1823d37ef9fe059a52f07"
     },
     "telegram-stars": {
       "items": 9,
-      "hash": "47acf50dcd8d4bac4a01eca0b1e1b17e3cf8ea9681a753ee7c0d7a6f5ad99cb3"
+      "hash": "17b7afd73ef433768d06759811736781345e87df21ad717ea57f52d73abe8ca6"
     },
     "telegram-gifts": {
       "items": 10,
-      "hash": "5ff3ccda17d04a17c69dd6ad900ada2caa86c86b5c9712aa67f4f19ed6613020"
+      "hash": "9ba2510f1f0a10e218eb3008eacf53ecea4e5b91bbb5a2c5b593bf6fda3a7b5e"
     },
     "telegram-gift-marketplace": {
       "items": 11,
-      "hash": "894eb8416ae5d3b557f04609edc6731e194ad40e61d0b3d2e9fd3a796bcdc66d"
+      "hash": "b1386bf5414063e1bfd4d528102832b0767ce879b63448e2d55b18c6ef3dc18a"
     },
     "telegram-stories": {
       "items": 11,
-      "hash": "eb23af5b90b32de68536e0806a9f517600445692d4ca54fc2874f1dae2f4c3c5"
+      "hash": "64b0b32bb553ef84f1dc120c541629cefb900937c4515d5bd19bcc49f7e682b4"
     },
     "telegram-live-stories": {
       "items": 10,
-      "hash": "47bb3ff134bd962004531ac8acc0844726954a0c7f7e10a13f4c169b5f323186"
+      "hash": "3620bdf1cbb382a2dc9175fbf8cd960e5cad327f0f3c0b1425bb20b7a0bd4d3f"
     },
     "telegram-search": {
       "items": 11,
-      "hash": "255c31a72a021dfd4ea6527a547cb14b39d8bc09c49e11ecec3fbcf580756916"
+      "hash": "26bec24dceac6bafd82e10958f781448f82b83723079df9a085fa191496049cd"
     },
     "telegram-communities": {
       "items": 9,
-      "hash": "36482fd9edc777db0d664f4c06e7f2d6f92cbea4d29ad2cedbec6cd525bb2436"
+      "hash": "b3ca46f0b576cd706feff1ee14a4e8e4db2535e024059bc30521e051d10e4a62"
     },
     "telegram-blog-welcome-messages-buttons-TG-13": {
       "items": 14,
-      "hash": "7f738c0e046fcb5bf64c402a96ec3d814049103bb7f907ef6b95649b0ad48b77"
+      "hash": "9745e52126d1f21581db29d0521541b2d4c1226bcafb9400d246c85e658349cc"
     },
     "telegram-blog-watch-apps-and-more": {
       "items": 11,
-      "hash": "caf3823be658e7631fa59a01762cd05e4f1a41e10876d0574cb925cfd8a61759"
+      "hash": "50fd1dc2fea5a00a11785de36105c7b56c8ac30a2e6b82abe6510f1f9d760274"
     },
     "telegram-blog-ai-bot-revolution-11-new-features": {
       "items": 16,
-      "hash": "f689cbe50b653a9443a35bc0b204c0d7ba40a2aee78507a0c5df5e247617ef1c"
+      "hash": "d8bd68eb53a4319be1b7bfbe0efa8c1e55dcd140aac4351ae6f78fe7c4e76125"
     },
     "telegram-blog-ai-editor-mighty-polls-and-more": {
       "items": 11,
-      "hash": "ebeeb32574f7f1df33e894c65ca70a8ed4ee6c7c6dd20fcb996e3fe539af3bbe"
+      "hash": "a786e10e9f31453152a45296fc031b3c1a7a6112259eda950d0c8a083b0dbf3e"
     },
     "telegram-blog-member-tags-disable-sharing-and-more": {
       "items": 14,
-      "hash": "0432ef7eed355f78262c3fa503f7629f30f8de8f857af690a638bd0cace5448b"
+      "hash": "abf985aa7c7b7e0dd18e32a61a840ed0ded6b79e56b785e14da9f11eeaed45e2"
     },
     "telegram-blog-crafting-android-design-and-more": {
       "items": 9,
-      "hash": "48411cf40c97a27a4d524b30d733099a5f2f629c991553dc6acea939a979bbd6"
+      "hash": "1e0961ec314d87060a3dee3b9cdc4ed350b260487d7d0bac29fedf13646a559a"
     },
     "telegram-blog-new-design-ai-summaries": {
       "items": 8,
-      "hash": "d7001b6ae25be96074aa5e2121425442bdcaa398a234fcfba8eeeab90f4aee2d"
+      "hash": "a14eb1a72032e2f5054095c53183d0dcffd123d8c9cdce95c76d0b50bfd1b1ce"
     },
     "telegram-blog-passkeys-and-gift-offers": {
       "items": 8,
-      "hash": "11b77d99dd21b0b31e19730e4779b434d7a5f64e01b61906048bdb9b3879642e"
+      "hash": "05098e840f4039a01670eaabf4baa02d20514e46b3e34643942ca3af6b032a6c"
     },
     "telegram-blog-comments-in-video-chats-threads-for-bots": {
       "items": 15,
-      "hash": "d59d9e129f6637f4617f25e76e733782dd0e3259645274660114d80091fd9fa8"
+      "hash": "4b92e191054cc4e3a8e926213166396e7ed335c7aa37f9be25bd4b2b03f06c62"
     },
     "telegram-blog-profile-music-gift-themes": {
       "items": 12,
-      "hash": "8d31b9b51ad4787238fba98b036fee7e0eeed4f712eb2a985d1e66d686c33a41"
+      "hash": "edadf5949027350d18cd8e1241f07a5eeccbe3694101ab7fc52eebd864e5bd04"
     },
     "telegram-blog-checklists-suggested-posts": {
       "items": 9,
-      "hash": "c4b85ec48345e3b14c93ed47e2bbb211a47af9969613b26ecb52f93e1479eb73"
+      "hash": "f684b294280776df65e080de11e4971feb1806fcf5b4092fbc4bdd7fe85a1bfd"
     },
     "telegram-blog-direct-to-channel-trim-voice-and-more": {
       "items": 11,
-      "hash": "0e41fe4b03d057e4a71af54ecc4eea57c7c18b9931de48ac516bd27d9430d4fd"
+      "hash": "79c7604e475a1b1441be98c6f23c1c5b8b6b2a7c6a1a3e4c7b94b9a025261f9f"
     },
     "telegram-blog-group-calls-made-easy": {
       "items": 13,
-      "hash": "73e5286a2dd9b819240f4f3ee0516479f9b95cb1e2425f57bfdd77c60c6eefac"
+      "hash": "3fa5ecf6b91fa34df55415fee6f91773fb0dfe24914fb69ace08ec3997df58e5"
     },
     "telegram-blog-star-messages-gateway-2-0-and-more": {
       "items": 15,
-      "hash": "81f5fa4b1ba931b94d25ec1342b1ac29e02fd0dfe259436a42bd8ba392c6824d"
+      "hash": "a78665c3b6aa016618fdffe42d8bdace233e82fd73ecb0d770ba770022f86482"
     },
     "telegram-blog-AI-sticker-search-video-improvements": {
       "items": 11,
-      "hash": "1267521e41b75a501ea18b6afa170ae6d7129a39cfab1f2a25360b4d9033cd76"
+      "hash": "519433b3c7093d3876d3344e782bcbfd06008278cde3bc511baf7973eb76e16a"
     },
     "telegram-blog-wear-gifts-blockchain-and-more": {
       "items": 10,
-      "hash": "4d09643b7e3da7f77309cf3b9e2bb468c8f47ee611776128cebf16b7cd4debde"
+      "hash": "7066024378be4ce4ba2aa3851d61ed86a409ea2b7b4d61039edaab8154b56690"
     }
   },
   "discovery": {
