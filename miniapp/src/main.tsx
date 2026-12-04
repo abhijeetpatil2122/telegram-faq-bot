@@ -29,6 +29,9 @@ function initializeTelegram(): void {
   try {
     miniApp.mount()
     miniApp.ready()
+    miniApp.setHeaderColor('bg_color')
+    miniApp.setBackgroundColor('bg_color')
+    if (miniApp.setBottomBarColor.isSupported()) miniApp.setBottomBarColor('secondary_bg_color')
     themeParams.bindCssVars()
   } catch (error) {
     console.warn('Telegram Mini App initialization was partial:', error)
@@ -41,6 +44,9 @@ function initializeTelegram(): void {
   void viewport.mount().then(() => {
     viewport.bindCssVars()
     viewport.expand()
+    if (viewport.requestFullscreen.isSupported()) {
+      void viewport.requestFullscreen().catch((error) => console.warn('Telegram fullscreen was not enabled:', error))
+    }
   }).catch((error) => console.warn('Telegram viewport could not be mounted:', error))
 }
 
