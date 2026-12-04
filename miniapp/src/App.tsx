@@ -323,9 +323,9 @@ function AppContent() {
       {view === 'topics' && <main className="page">
         <PageHero kind="topics" kicker="EXPLORE" title={<>Topics, all<br /><em>in one place.</em></>} subtitle="Choose a subject and find the answer you're looking for." />
         <section className="surface topic-list">
-          {categories.map((category) => (
+          {categories.map((category, index) => (
             <button className="topic-row pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-              <IconBadge className={badgeTone(category.id)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
+              <IconBadge className={badgeTone(index)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
               <span className="topic-row-copy"><strong>{category.title}</strong><small>{category.description}</small></span>
               <span className="topic-row-count">{category.count}</span>
               <ChevronRight size={17} className="row-chevron" />
