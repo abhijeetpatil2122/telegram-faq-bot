@@ -36,6 +36,11 @@ function IconBadge({ children, className = '' }: { children: React.ReactNode; cl
   return <span className={`icon-badge ${className}`}>{children}</span>
 }
 
+function badgeTone(value: string) {
+  const hash = [...value].reduce((total, char) => total + char.charCodeAt(0), 0)
+  return `badge-tone-${hash % 6}`
+}
+
 function LoadingSpinner({ size = 17 }: { size?: number }) {
   return <LoaderCircle className="spinner" size={size} aria-hidden="true" />
 }
@@ -296,11 +301,11 @@ function AppContent() {
         </section>
 
         <section className="section-block">
-          <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div><button className="text-action" onClick={() => navigate('topics')}>See all <ArrowUpRight size={15} /></button></div>
+          <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
-            {categories.slice(0, 4).map((category) => (
+            {categories.map((category) => (
               <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge>{getCategoryIcon(category.id)}</IconBadge>
+                <IconBadge className={badgeTone(category.id)}>{getCategoryIcon(category.id)}</IconBadge>
                 <span className="topic-card-title">{category.title}</span>
                 <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
                 <ChevronRight className="topic-arrow" size={17} />
@@ -312,7 +317,7 @@ function AppContent() {
         <section className="surface compact-stat">
           <div className="stat-number">{bootstrap?.total?.toLocaleString() ?? '—'}</div>
           <div className="stat-copy"><strong>Answers ready to explore</strong><span>{categories.length} topics · one simple place</span></div>
-          <IconBadge><BookOpen size={20} /></IconBadge>
+          <IconBadge className="badge-tone-3"><BookOpen size={20} /></IconBadge>
         </section>
       </main>}
 
@@ -321,7 +326,7 @@ function AppContent() {
         <section className="surface topic-list">
           {categories.map((category) => (
             <button className="topic-row pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-              <IconBadge>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
+              <IconBadge className={badgeTone(category.id)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
               <span className="topic-row-copy"><strong>{category.title}</strong><small>{category.description}</small></span>
               <span className="topic-row-count">{category.count}</span>
               <ChevronRight size={17} className="row-chevron" />
@@ -332,21 +337,21 @@ function AppContent() {
 
       {view === 'results' && <main className="page">
         <PageHero kind="results" kicker={activeCategory ? 'TOPIC' : 'SEARCH'} title={<>{pageTitle.split(' ')[0]}<br /><em>{pageTitle.split(' ').slice(1).join(' ') || 'answers.'}</em></>} subtitle={activeQuery ? `Matches for “${activeQuery}”` : activeCategory?.description || 'A few useful places to start.'} />
-        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="text-action" onClick={() => navigate('home')}>New search <Search size={15} /></button></div>
+        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="new-search-action" onClick={() => navigate('home')} aria-label="New search"><IconBadge className="badge-tone-muted"><Search size={16} /></IconBadge></button></div>
         {searching ? (
           <section className="surface loading-panel"><LoadingSpinner size={25} /><strong>Finding your answers</strong><span>Just a moment</span></section>
         ) : error ? (
-          <section className="surface empty-panel"><IconBadge><SearchX size={22} /></IconBadge><h2>Couldn't search right now</h2><p>{error}</p><button className="pill-button" onClick={() => void runSearch(activeQuery, activeCategory)}>Try again <ArrowRight size={16} /></button></section>
+          <section className="surface empty-panel"><IconBadge className="badge-tone-5"><SearchX size={22} /></IconBadge><h2>Couldn't search right now</h2><p>{error}</p><button className="pill-button" onClick={() => void runSearch(activeQuery, activeCategory)}>Try again <ArrowRight size={16} /></button></section>
         ) : results.length ? (
-          <section className="surface result-list">
+          <div className="result-stack">
             {results.map((item, index) => (
-              <button className="result-row pressable" key={item.id} onClick={() => openArticle(item)}>
+              <section className="surface result-card" key={item.id}><button className="result-row pressable" onClick={() => openArticle(item)}>
                 <span className="result-index">{String(index + 1).padStart(2, '0')}</span>
                 <span className="result-copy"><strong>{item.question || item.title}</strong><small>{item.answer.replace(/\s+/g, ' ').slice(0, 132)}{item.answer.length > 132 ? '…' : ''}</small></span>
                 <ChevronRight size={18} className="row-chevron" />
-              </button>
+              </button></section>
             ))}
-          </section>
+          </div>
         ) : (
           <section className="surface empty-panel"><IconBadge><SearchX size={22} /></IconBadge><h2>No matching answers</h2><p>Try a shorter phrase or choose a different topic.</p><button className="pill-button" onClick={() => navigate('topics')}>Browse topics <ArrowRight size={16} /></button></section>
         )}
@@ -354,20 +359,17 @@ function AppContent() {
 
       {view === 'article' && article && <main className="page page-article">
         <PageHero kind="article" kicker={article.category.replaceAll('_', ' ')} title={<>Let's get<br /><em>that sorted.</em></>} subtitle={article.question || article.title} />
-        <section className="surface article-actions">
-          <div className="article-action-copy"><strong>Was this the answer?</strong><span>Keep it handy or pass it along.</span></div>
-          <div className="article-action-buttons">
-            <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label="Copy answer">
-              {busyAction === 'copy' ? <LoadingSpinner /> : <Copy size={18} />}
-            </button>
-            <button className="pill-button share-button" onClick={() => void shareArticle()} disabled={busyAction !== null}>
-              {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={16} />} Share
-            </button>
-          </div>
-        </section>
+        <div className="article-actions" aria-label="Answer actions">
+          <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label="Copy answer" title="Copy answer">
+            {busyAction === 'copy' ? <LoadingSpinner /> : <Copy size={18} />}
+          </button>
+          <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
+            {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
+          </button>
+        </div>
         <article className="surface answer-card" dangerouslySetInnerHTML={{ __html: sanitizeAnswer(article.answer_html || '<p>' + escapeHtml(article.answer || 'No answer text is available.') + '</p>') }} />
         {article.source?.url && <a className="surface source-card" href={article.source.url} data-external-link="true">
-          <IconBadge><Globe2 size={18} /></IconBadge><span><strong>{article.source.title || 'Read more'}</strong><small>Open the original page</small></span><ArrowUpRight size={18} />
+          <IconBadge className="badge-tone-2"><Globe2 size={18} /></IconBadge><span><strong>{article.source.title || 'Read more'}</strong><small>Open the original page</small></span><ArrowUpRight size={18} />
         </a>}
       </main>}
 
@@ -378,7 +380,7 @@ function AppContent() {
             {user?.photo_url ? <img src={user.photo_url} alt="" /> : <span>{user?.first_name?.slice(0, 1) || <UserRound size={25} />}</span>}
           </div>
           <div className="profile-details"><strong>{getDisplayName(user)}</strong><span>{user?.username ? '@' + user.username : 'Telegram account'}</span></div>
-          <span className="profile-check"><Check size={16} /></span>
+          <span className="profile-check badge-tone-1"><Check size={16} /></span>
         </section>
         <section className="surface profile-info">
           <div className="info-row"><span>Help Desk</span><strong>TeleFQBot</strong></div>
