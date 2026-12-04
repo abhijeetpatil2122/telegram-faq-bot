@@ -140,7 +140,7 @@ function AppContent() {
       if (initData && shareMessage.isSupported()) {
         const prepared = await prepareShare(initData, String(article.id))
         const result = await safeShareMessage(prepared.prepared_message_id)
-        if (result.ok) { notify('Choose a chat to share this answer'); return }
+        if (result.ok) { notify('Answer shared'); return }
       }
       if (switchInlineQuery.isSupported()) switchInlineQuery(question, ['users', 'bots', 'groups', 'channels'])
       else {
