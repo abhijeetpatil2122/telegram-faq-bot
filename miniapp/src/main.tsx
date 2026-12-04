@@ -30,7 +30,7 @@ function initializeTelegram(): void {
     miniApp.mount()
     miniApp.ready()
     miniApp.setHeaderColor('bg_color')
-    miniApp.setBackgroundColor('bg_color')
+    miniApp.setBgColor('bg_color')
     if (miniApp.setBottomBarColor.isSupported()) miniApp.setBottomBarColor('secondary_bg_color')
     themeParams.bindCssVars()
   } catch (error) {
