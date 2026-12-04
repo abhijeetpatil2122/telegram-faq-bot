@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "dependencies": {
-    "@tma.js/sdk": "^4.0.0",
-    "@tma.js/sdk-react": "^4.0.0",
+    "@tma.js/sdk": "^3.3.0",
+    "@tma.js/sdk-react": "^3.0.23",
     "@telegram-apps/telegram-ui": "^2.1.13",
     "cheerio": "1.2.0",
     "react": "18.3.1",
