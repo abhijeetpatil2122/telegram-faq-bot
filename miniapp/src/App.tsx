@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
 import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, Check, ChevronRight, CircleHelp,
-  Copy, CreditCard, Globe2, HelpCircle, LoaderCircle, MessageCircle, Search,
+  Copy, CreditCard, Globe2, LoaderCircle, MessageCircle, Search,
   SearchX, Share2, ShieldCheck, Sparkles, UserRound, X,
 } from 'lucide-react'
 import {
@@ -319,7 +319,7 @@ function AppContent() {
       {view === 'topics' && <main className="page">
         <PageHero kind="topics" kicker="EXPLORE" title={<>Topics, all<br /><em>in one place.</em></>} subtitle="Choose a subject and find the answer you're looking for." />
         <section className="surface topic-list">
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <button className="topic-row pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
               <IconBadge>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
               <span className="topic-row-copy"><strong>{category.title}</strong><small>{category.description}</small></span>
