@@ -14,7 +14,7 @@ type HistoryEntry = { view: View; scrollY: number }
 
 function getDisplayUser(): TelegramUser | undefined {
   try {
-    const raw = retrieveRawInitData()
+    const raw = retrieveRawInitData() ?? ''
     const value = new URLSearchParams(raw).get('user')
     return value ? JSON.parse(value) as TelegramUser : undefined
   } catch { return undefined }
@@ -42,7 +42,7 @@ function AppContent() {
   const [user] = useState(getDisplayUser)
   const requestId = useRef(0)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const initData = useMemo(() => { try { return retrieveRawInitData() } catch { return '' } }, [])
+  const initData = useMemo(() => { try { return retrieveRawInitData() ?? '' } catch { return '' } }, [])
 
   const notify = useCallback((message: string) => {
     setToast(message)
