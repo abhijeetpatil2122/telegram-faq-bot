@@ -3,12 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="var(--tg-theme-bg-color, #ffffff)" />
-    <meta name="description" content="Search official Telegram help and answers, right inside Telegram." />
-    <title>Telegram Help Desk</title>
+    <meta name="theme-color" content="#202124" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Find clear answers to Telegram questions." />
+    <title>Help Desk</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-screen" aria-label="Loading Help Desk">
+        <span class="boot-mark">?</span>
+        <span class="boot-spinner"></span>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
