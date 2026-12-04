@@ -191,8 +191,8 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 /* A restrained solid ripple: no glow, gradient, or glass effect. */
 .pressable, .pill-button, .round-action { overflow: hidden; isolation: isolate; position: relative; }
-.pressable::after, .pill-button::after, .round-action::after { content: ''; position: absolute; z-index: -1; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--text) 12%, transparent); opacity: 0; transform: translate(-50%, -50%) scale(1); pointer-events: none; }
-.pressable:active::after, .pill-button:active::after, .round-action:active::after { animation: tap-ripple .48s ease-out; }
+.pressable::after, .pill-button::after, .round-action::after { content: ''; position: absolute; z-index: 0; top: 50%; left: 50%; width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--text) 12%, transparent); opacity: 0; transform: translate(-50%, -50%) scale(1); pointer-events: none; }
+.pressable > *, .pill-button > *, .round-action > * { position: relative; z-index: 1; }\n.pressable:active::after, .pill-button:active::after, .round-action:active::after { animation: tap-ripple .48s ease-out; }
 @keyframes tap-ripple { 0% { opacity: .8; transform: translate(-50%, -50%) scale(1); } 100% { opacity: 0; transform: translate(-50%, -50%) scale(17); } }
 @media (min-width: 620px) {
   .app-shell { padding-left: 26px; padding-right: 26px; }
