@@ -36,9 +36,8 @@ function IconBadge({ children, className = '' }: { children: React.ReactNode; cl
   return <span className={`icon-badge ${className}`}>{children}</span>
 }
 
-function badgeTone(value: string) {
-  const hash = [...value].reduce((total, char) => total + char.charCodeAt(0), 0)
-  return `badge-tone-${hash % 6}`
+function badgeTone(index: number) {
+  return `badge-tone-${index % 6}`
 }
 
 function LoadingSpinner({ size = 17 }: { size?: number }) {
@@ -303,9 +302,9 @@ function AppContent() {
         <section className="section-block">
           <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
-            {categories.map((category) => (
+            {categories.map((category, index) => (
               <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className={badgeTone(category.id)}>{getCategoryIcon(category.id)}</IconBadge>
+                <IconBadge className={badgeTone(index)}>{getCategoryIcon(category.id)}</IconBadge>
                 <span className="topic-card-title">{category.title}</span>
                 <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
                 <ChevronRight className="topic-arrow" size={17} />
