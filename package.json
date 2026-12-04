@@ -18,7 +18,7 @@
     "postinstall": "node scripts/admin-source-diagnostics.mjs",
     "dev": "node --watch api/telegram.js",
     "dev:miniapp": "vite --config miniapp/vite.config.ts",
-    "build:miniapp": "npm run check:miniapp && vite build --config miniapp/vite.config.ts",
+    "build:miniapp": "npm run check:miniapp && npm run miniapp:test && vite build --config miniapp/vite.config.ts",
     "check:miniapp": "tsc -p miniapp/tsconfig.app.json && tsc -p miniapp/tsconfig.node.json",
     "crawl": "node scripts/crawl/index.mjs",
     "validate": "node scripts/validate-knowledge.mjs && node scripts/validate-rich-knowledge.mjs",
