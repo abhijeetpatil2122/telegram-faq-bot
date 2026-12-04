@@ -7,8 +7,8 @@
     "node": "24.x"
   },
   "dependencies": {
-    "@tma.js/sdk": "4.0.0-rc.1",
-    "@tma.js/sdk-react": "4.0.0-rc.1",
+    "@tma.js/sdk": "4.0.0-rc.0",
+    "@tma.js/sdk-react": "4.0.0-rc.0",
     "@telegram-apps/telegram-ui": "^2.1.13",
     "cheerio": "1.2.0",
     "react": "18.3.1",
@@ -39,7 +39,7 @@
     "vite": "^7.3.8"
   },
   "overrides": {
-    "@tma.js/bridge": "4.0.0-rc.1",
-    "@tma.js/init-data": "4.0.0-rc.1"
+    "@tma.js/bridge": "4.0.0-rc.0",
+    "@tma.js/init-data": "4.0.0-rc.0"
   }
 }
