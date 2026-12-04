@@ -110,7 +110,7 @@ assert.match(app, /categories\.map\(\(category\)/)
 assert.doesNotMatch(app, /categories\.slice\(0, 4\)/)
 assert.doesNotMatch(app, />See all/)
 assert.match(app, /result-stack/)
-assert.match(app, /badgeTone\(category\.id\)/)
+assert.match(app, /badgeTone\\(index\\)/
 assert.match(app, /aria-label="Share answer"/)
 assert.doesNotMatch(app, /Was this the answer\?|Keep it handy or pass it along\.|>Share</)
 assert.match(css, /font-family: Inter/)
