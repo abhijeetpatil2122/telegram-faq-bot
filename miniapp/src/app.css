@@ -192,7 +192,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .profile-details { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 5px; }
 .profile-details strong { overflow: hidden; font-size: 15px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
 .profile-details span { color: var(--hint); font-size: 12px; }
-.profile-check { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; }
+.profile-check { width: 28px; height: 28px; display: grid; place-items: center; border: 1px solid color-mix(in srgb, var(--badge-fg) 16%, transparent); border-radius: 50%; color: var(--badge-fg); background: var(--badge-bg); }
 .profile-info { margin-top: 12px; padding: 5px 16px; }
 .info-row { min-height: 49px; display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--surface-line); font-size: 12px; }
 .info-row:last-child { border-bottom: 0; }
