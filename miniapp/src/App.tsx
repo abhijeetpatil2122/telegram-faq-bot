@@ -467,7 +467,13 @@ function AppContent() {
 function highlightQuery(value: string, query: string): React.ReactNode {
   const term = query.trim()
   if (!term) return value
-  const escaped = term.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\function escapeHtml(value: string) {')
+  const escaped = term.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')
+  return value.split(new RegExp('(' + escaped + ')', 'ig')).map((part, index) =>
+    index % 2 === 1 ? <mark className="search-highlight" key={index}>{part}</mark> : part,
+  )
+}
+
+function escapeHtml(value: string) {')
   return value.split(new RegExp(`(${escaped})`, 'ig')).map((part, index) =>
     index % 2 === 1 ? <mark className="search-highlight" key={index}>{part}</mark> : part,
   )
