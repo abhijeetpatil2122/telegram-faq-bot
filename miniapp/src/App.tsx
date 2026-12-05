@@ -36,7 +36,7 @@ function IconBadge({ children, className = '', style }: { children: React.ReactN
   return <span className={`icon-badge ${className}`} style={style}>{children}</span>
 }
 
-const TOPIC_BADGE_HUES = [214, 272, 336, 25, 184, 48, 302, 145, 0, 235, 110, 315]
+const TOPIC_BADGE_HUES = [214, 272, 336, 25, 184, 48, 302, 145, 0, 235, 65, 190]
 
 function topicBadgeStyle(index: number): React.CSSProperties {
   const hue = TOPIC_BADGE_HUES[index % TOPIC_BADGE_HUES.length]
