@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
 import {
-  ArrowRight, ArrowUpRight, BookImage, Bot, BriefcaseBusiness, Check,
-  ChevronRight, CircleHelp, Code2, Copy, Crown, Gift, Headset, Images,
+  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check,
+  ChevronRight, CircleHelp, Code2, Copy, Crown, Gift, Globe2, Headset, Images, Info,
   Layers, LifeBuoy, LoaderCircle, LockKeyhole, Megaphone, MessageCircle,
   Network, Newspaper, PhoneCall, RadioTower, Scale, Search, SearchX, Send,
   Share2, ShieldAlert, ShieldCheck, Star, UserRound, UsersRound, X,
