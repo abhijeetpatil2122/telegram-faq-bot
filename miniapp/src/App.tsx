@@ -341,7 +341,7 @@ function AppContent() {
         <section className="surface compact-stat">
           <div className="stat-number">{bootstrap?.total?.toLocaleString() ?? '—'}</div>
           <div className="stat-copy"><strong>Answers ready to explore</strong><span>{categories.length} topics · one simple place</span></div>
-          <IconBadge className="badge-tone-3"><BookOpen size={20} /></IconBadge>
+          <IconBadge className="badge-overview"><BookOpen size={20} /></IconBadge>
         </section>
       </main>}
 
@@ -361,11 +361,11 @@ function AppContent() {
 
       {view === 'results' && <main className="page">
         <PageHero kind="results" kicker={activeCategory ? 'TOPIC' : 'SEARCH'} title={<>{pageTitle.split(' ')[0]}<br /><em>{pageTitle.split(' ').slice(1).join(' ') || 'answers.'}</em></>} subtitle={activeQuery ? `Matches for “${activeQuery}”` : activeCategory?.description || 'A few useful places to start.'} />
-        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="new-search-action" onClick={() => navigate('home')} aria-label="New search"><IconBadge className="badge-tone-muted"><Search size={16} /></IconBadge></button></div>
+        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="new-search-action" onClick={() => navigate('home')} aria-label="New search"><IconBadge className="badge-muted"><Search size={16} /></IconBadge></button></div>
         {searching ? (
           <section className="surface loading-panel"><LoadingSpinner size={25} /><strong>Finding your answers</strong><span>Just a moment</span></section>
         ) : error ? (
-          <section className="surface empty-panel"><IconBadge className="badge-tone-5"><SearchX size={22} /></IconBadge><h2>Couldn't search right now</h2><p>{error}</p><button className="pill-button" onClick={() => void runSearch(activeQuery, activeCategory)}>Try again <ArrowRight size={16} /></button></section>
+          <section className="surface empty-panel"><IconBadge className="badge-error"><SearchX size={22} /></IconBadge><h2>Couldn't search right now</h2><p>{error}</p><button className="pill-button" onClick={() => void runSearch(activeQuery, activeCategory)}>Try again <ArrowRight size={16} /></button></section>
         ) : results.length ? (
           <div className="result-stack">
             {results.map((item, index) => (
@@ -377,7 +377,7 @@ function AppContent() {
             ))}
           </div>
         ) : (
-          <section className="surface empty-panel"><IconBadge><SearchX size={22} /></IconBadge><h2>No matching answers</h2><p>Try a shorter phrase or choose a different topic.</p><button className="pill-button" onClick={() => navigate('topics')}>Browse topics <ArrowRight size={16} /></button></section>
+          <section className="surface empty-panel"><IconBadge className="badge-empty"><SearchX size={22} /></IconBadge><h2>No matching answers</h2><p>Try a shorter phrase or choose a different topic.</p><button className="pill-button" onClick={() => navigate('topics')}>Browse topics <ArrowRight size={16} /></button></section>
         )}
       </main>}
 
@@ -394,7 +394,7 @@ function AppContent() {
         </div>
         <article className="surface answer-card" dangerouslySetInnerHTML={{ __html: sanitizeAnswer(article.answer_html || '<p>' + escapeHtml(article.answer || 'No answer text is available.') + '</p>') }} />
         {article.source?.url && <a className="surface source-card" href={article.source.url} data-external-link="true">
-          <IconBadge className="badge-tone-2"><Globe2 size={18} /></IconBadge><span><strong>{article.source.title || 'Read more'}</strong><small>Open the original page</small></span><ArrowUpRight size={18} />
+          <IconBadge className="badge-source"><Globe2 size={18} /></IconBadge><span><strong>{article.source.title || 'Read more'}</strong><small>Open the original page</small></span><ArrowUpRight size={18} />
         </a>}
       </main>}
 
