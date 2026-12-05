@@ -76,7 +76,7 @@ function PageHero({ kind, kicker, title, subtitle }: {
       <div className="page-hero-copy">
         <span className="eyebrow">{kicker}</span>
         <h1>{title}</h1>
-        <p>{subtitle}</p>
+        {subtitle && <p>{subtitle}</p>}
       </div>
       <HeroArt kind={kind} />
     </section>
@@ -287,7 +287,7 @@ function AppContent() {
 
       {view === 'home' && <main className="page page-home">
         <PageHero kind="home" kicker="TELEGRAM HELP" title={<>Find the answer.<br /><em>Keep moving.</em></>} subtitle="Clear answers to the things you want to do on Telegram." />
-        <section className="surface search-surface">
+        <section className="search-surface">
           <form className="search-form" onSubmit={(event) => { event.preventDefault(); void runSearch(query) }}>
             <Search className="search-icon" size={21} />
             <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search anything…" aria-label="Search Telegram help" />
@@ -357,14 +357,17 @@ function AppContent() {
       </main>}
 
       {view === 'article' && article && <main className="page page-article">
-        <PageHero kind="article" kicker={article.category.replaceAll('_', ' ')} title={<>Let's get<br /><em>that sorted.</em></>} subtitle={article.question || article.title} />
+        <PageHero kind="article" kicker={article.category.replaceAll('_', ' ')} title={<>Let's get<br /><em>that sorted.</em></>} subtitle="" />
         <div className="article-actions" aria-label="Answer actions">
-          <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label="Copy answer" title="Copy answer">
-            {busyAction === 'copy' ? <LoadingSpinner /> : <Copy size={18} />}
-          </button>
-          <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
-            {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
-          </button>
+          <p className="article-question">{article.question || article.title}</p>
+          <div className="article-action-buttons">
+            <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label="Copy answer" title="Copy answer">
+              {busyAction === 'copy' ? <LoadingSpinner /> : <Copy size={18} />}
+            </button>
+            <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
+              {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
+            </button>
+          </div>
         </div>
         <article className="surface answer-card" dangerouslySetInnerHTML={{ __html: sanitizeAnswer(article.answer_html || '<p>' + escapeHtml(article.answer || 'No answer text is available.') + '</p>') }} />
         {article.source?.url && <a className="surface source-card" href={article.source.url} data-external-link="true">
