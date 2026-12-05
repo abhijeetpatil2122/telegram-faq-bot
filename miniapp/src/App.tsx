@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
-import lottie from 'lottie-web'
 import {
   ArrowRight, ArrowUpRight, BookOpen, Bot, Check, ChevronRight, Code2,
   Copy, CreditCard, Globe2, Info, Layers, LoaderCircle, MessageCircle, Search,
@@ -52,7 +51,7 @@ function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article
   useEffect(() => {
     const container = containerRef.current
     if (!container) return
-    let animation: ReturnType<typeof lottie.loadAnimation> | undefined
+    let animation: { destroy: () => void } | undefined
     let disposed = false
     const controller = new AbortController()
     const asset = kind === 'article' ? 'articles' : kind
@@ -65,6 +64,8 @@ function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article
         if (compressed.byteLength > 1024 * 1024) throw new Error('Animation file is too large')
         const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))
         const animationData = await new Response(stream).json()
+        if (disposed) return
+        const { default: lottie } = await import('lottie-web')
         if (disposed) return
         animation = lottie.loadAnimation({
           container: container as HTMLDivElement,
