@@ -67,7 +67,7 @@ function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article
         const animationData = await new Response(stream).json()
         if (disposed) return
         animation = lottie.loadAnimation({
-          container,
+          container: container as HTMLDivElement,
           renderer: 'svg',
           loop: true,
           autoplay: true,
