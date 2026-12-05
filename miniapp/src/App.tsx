@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Bot, Check, ChevronRight, Code2,
-  Copy, CreditCard, Globe2, Info, Layers, LoaderCircle, MessageCircle, Search,
-  SearchX, Send, Share2, ShieldCheck, UserRound, X,
+  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check,
+  ChevronRight, CircleHelp, Code2, Copy, Crown, Gift, Globe2, Headset, Images, Info,
+  Layers, LifeBuoy, LoaderCircle, LockKeyhole, Megaphone, MessageCircle,
+  Network, Newspaper, PhoneCall, RadioTower, Scale, Search, SearchX, Send,
+  Share2, ShieldAlert, ShieldCheck, Star, UserRound, UsersRound, X,
 } from 'lucide-react'
 import {
   backButton, copyTextToClipboard, hapticFeedback, isInitialized, openLink,
@@ -114,13 +116,28 @@ function PageHero({ kind, kicker, title, subtitle }: {
 }
 
 function getCategoryIcon(id: string) {
-  const key = id.toUpperCase()
-  if (key.includes('BOT') || key.includes('API')) return <Bot size={19} />
-  if (key.includes('PAY') || key.includes('PREMIUM')) return <CreditCard size={19} />
-  if (key.includes('PRIVACY') || key.includes('SECURITY')) return <ShieldCheck size={19} />
-  if (key.includes('ACCOUNT') || key.includes('USER')) return <UserRound size={19} />
-  if (key.includes('WEB') || key.includes('GLOBAL')) return <Globe2 size={19} />
-  return <BookOpen size={19} />
+  const icons: Record<string, React.ReactNode> = {
+    USER_HELP: <CircleHelp size={19} />,
+    ACCOUNT: <UserRound size={19} />,
+    SECURITY: <ShieldAlert size={19} />,
+    PRIVACY: <LockKeyhole size={19} />,
+    PREMIUM: <Crown size={19} />,
+    CHANNELS: <RadioTower size={19} />,
+    GROUPS: <UsersRound size={19} />,
+    COMMUNITIES: <Network size={19} />,
+    BUSINESS: <BriefcaseBusiness size={19} />,
+    STARS: <Star size={19} />,
+    GIFTS: <Gift size={19} />,
+    MEDIA: <Images size={19} />,
+    CALLS: <PhoneCall size={19} />,
+    STORIES: <BookImage size={19} />,
+    SEARCH: <Search size={19} />,
+    BOTS: <Bot size={19} />,
+    SUPPORT: <Headset size={19} />,
+    LEGAL: <Scale size={19} />,
+    NEWS: <Newspaper size={19} />,
+  }
+  return icons[id.toUpperCase()] ?? <LifeBuoy size={19} />
 }
 
 function getDisplayName(user?: TelegramUser) {
