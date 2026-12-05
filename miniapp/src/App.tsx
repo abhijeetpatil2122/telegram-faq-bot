@@ -345,7 +345,7 @@ function AppContent() {
           <div className="topic-grid">
             {categories.map((category, index) => (
               <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className="topic-badge" style={topicBadgeStyle(index, categories.length)}>{getCategoryIcon(category.id)}</IconBadge>
+                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
                 <span className="topic-card-title">{category.title}</span>
                 <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
                 <ChevronRight className="topic-arrow" size={17} />
@@ -366,7 +366,7 @@ function AppContent() {
         <section className="surface topic-list">
           {categories.map((category, index) => (
             <button className="topic-row pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-              <IconBadge className="topic-badge" style={topicBadgeStyle(index, categories.length)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
+              <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
               <span className="topic-row-copy"><strong>{category.title}</strong><small>{category.description}</small></span>
               <span className="topic-row-count">{category.count}</span>
               <ChevronRight size={17} className="row-chevron" />
