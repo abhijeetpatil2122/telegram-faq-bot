@@ -2,6 +2,7 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import {
   backButton,
+  settingsButton,
   init,
   isInitialized,
   miniApp,
@@ -62,6 +63,15 @@ function initializeTelegram(): void {
     if (backButton.isSupported() && !backButton.isMounted()) backButton.mount()
   } catch (error) {
     console.warn('Telegram Back Button could not be mounted:', error)
+  }
+
+  try {
+    if (settingsButton.isSupported()) {
+      if (!settingsButton.isMounted()) settingsButton.mount()
+      settingsButton.show()
+    }
+  } catch (error) {
+    console.warn('Telegram Settings Button could not be mounted:', error)
   }
 }
 
