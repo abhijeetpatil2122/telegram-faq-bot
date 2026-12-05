@@ -473,12 +473,6 @@ function highlightQuery(value: string, query: string): React.ReactNode {
   )
 }
 
-function escapeHtml(value: string) {')
-  return value.split(new RegExp(`(${escaped})`, 'ig')).map((part, index) =>
-    index % 2 === 1 ? <mark className="search-highlight" key={index}>{part}</mark> : part,
-  )
-}
-
 function escapeHtml(value: string) {
   return value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
 }
