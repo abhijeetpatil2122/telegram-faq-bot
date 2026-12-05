@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import {
   backButton, copyTextToClipboard, hapticFeedback, isInitialized, openLink,
-  openTelegramLink, retrieveRawInitData, safeShareMessage, shareMessage,
+  openTelegramLink, retrieveRawInitData, safeShareMessage, settingsButton, shareMessage,
 } from '@tma.js/sdk-react'
 import { loadBootstrap, plainAnswer, prepareShare, searchFAQs } from './lib/api'
 import { sanitizeAnswer } from './lib/sanitize'
@@ -36,8 +36,10 @@ function IconBadge({ children, className = '', style }: { children: React.ReactN
   return <span className={`icon-badge ${className}`} style={style}>{children}</span>
 }
 
-function topicBadgeStyle(index: number, total: number): React.CSSProperties {
-  const hue = Math.round(((index + 0.5) * 360) / Math.max(total, 1))
+const TOPIC_BADGE_HUES = [214, 272, 336, 25, 184, 48, 302, 145, 0, 235, 65, 190]
+
+function topicBadgeStyle(index: number): React.CSSProperties {
+  const hue = TOPIC_BADGE_HUES[index % TOPIC_BADGE_HUES.length]
   return { '--badge-hue': `${hue}deg` } as React.CSSProperties
 }
 
@@ -140,10 +142,12 @@ function AppContent() {
   const [article, setArticle] = useState<FAQItem | null>(null)
   const [searching, setSearching] = useState(false)
   const [busyAction, setBusyAction] = useState<'copy' | 'share' | null>(null)
+  const [copied, setCopied] = useState(false)
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
   const requestId = useRef(0)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const user = session.user
   const initData = session.raw
 
@@ -159,6 +163,7 @@ function AppContent() {
   }, [])
 
   const navigate = useCallback((next: View) => {
+    if (viewRef.current === next) return
     historyRef.current = [...historyRef.current, { view: viewRef.current, scrollY: window.scrollY }]
     setHistory(historyRef.current)
     setScreen(next)
@@ -201,6 +206,11 @@ function AppContent() {
 
   useEffect(() => {
     if (!isInitialized()) return
+    return settingsButton.onClick(() => navigate('profile'))
+  }, [navigate])
+
+  useEffect(() => {
+    if (!isInitialized()) return
     return backButton.onClick(() => {
       const previous = historyRef.current.pop()
       setHistory([...historyRef.current])
@@ -210,7 +220,10 @@ function AppContent() {
     })
   }, [setScreen])
 
-  useEffect(() => () => { if (toastTimer.current) clearTimeout(toastTimer.current) }, [])
+  useEffect(() => () => {
+    if (toastTimer.current) clearTimeout(toastTimer.current)
+    if (copiedTimer.current) clearTimeout(copiedTimer.current)
+  }, [])
 
   async function runSearch(searchTerm: string, category: Category | null = null) {
     if (searching) return
@@ -249,10 +262,12 @@ function AppContent() {
     setBusyAction('copy')
     try {
       await copyTextToClipboard(plainAnswer(article))
-      notify('Answer copied')
+      setCopied(true)
+      if (copiedTimer.current) clearTimeout(copiedTimer.current)
+      copiedTimer.current = setTimeout(() => setCopied(false), 1600)
       vibrate()
     } catch {
-      notify('Copy is unavailable in this Telegram client')
+      setCopied(false)
     } finally {
       setBusyAction(null)
     }
@@ -330,7 +345,7 @@ function AppContent() {
           <div className="topic-grid">
             {categories.map((category, index) => (
               <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className="topic-badge" style={topicBadgeStyle(index, categories.length)}>{getCategoryIcon(category.id)}</IconBadge>
+                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
                 <span className="topic-card-title">{category.title}</span>
                 <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
                 <ChevronRight className="topic-arrow" size={17} />
@@ -351,7 +366,7 @@ function AppContent() {
         <section className="surface topic-list">
           {categories.map((category, index) => (
             <button className="topic-row pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-              <IconBadge className="topic-badge" style={topicBadgeStyle(index, categories.length)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
+              <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{selectedCategoryId === category.id && searching ? <LoadingSpinner /> : getCategoryIcon(category.id)}</IconBadge>
               <span className="topic-row-copy"><strong>{category.title}</strong><small>{category.description}</small></span>
               <span className="topic-row-count">{category.count}</span>
               <ChevronRight size={17} className="row-chevron" />
@@ -362,7 +377,7 @@ function AppContent() {
 
       {view === 'results' && <main className="page">
         <PageHero kind="results" kicker={activeCategory ? 'TOPIC' : 'SEARCH'} title={<>{pageTitle.split(' ')[0]}<br /><em>{pageTitle.split(' ').slice(1).join(' ') || 'answers.'}</em></>} subtitle={activeQuery ? `Matches for “${activeQuery}”` : activeCategory?.description || 'A few useful places to start.'} />
-        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="new-search-action" onClick={() => navigate('home')} aria-label="New search"><IconBadge className="badge-muted"><Search size={16} /></IconBadge></button></div>
+        <div className="results-meta"><span>{searching ? 'Searching' : `${results.length} ${results.length === 1 ? 'answer' : 'answers'}`}</span><button className="new-search-action" onClick={goHome} aria-label="New search"><IconBadge className="badge-muted"><Search size={16} /></IconBadge></button></div>
         {searching ? (
           <section className="surface loading-panel"><LoadingSpinner size={25} /><strong>Finding your answers</strong><span>Just a moment</span></section>
         ) : error ? (
@@ -372,7 +387,7 @@ function AppContent() {
             {results.map((item, index) => (
               <section className="surface result-card" key={item.id}><button className="result-row pressable" onClick={() => openArticle(item)}>
                 <span className="result-index">{String(index + 1).padStart(2, '0')}</span>
-                <span className="result-copy"><strong>{item.question || item.title}</strong><small>{item.answer.replace(/\s+/g, ' ').slice(0, 132)}{item.answer.length > 132 ? '…' : ''}</small></span>
+                <span className="result-copy"><strong>{highlightQuery(item.question || item.title, activeQuery)}</strong><small>{item.answer.replace(/\s+/g, ' ').slice(0, 132)}{item.answer.length > 132 ? '…' : ''}</small></span>
                 <ChevronRight size={18} className="row-chevron" />
               </button></section>
             ))}
@@ -384,14 +399,16 @@ function AppContent() {
 
       {view === 'article' && article && <main className="page page-article">
         <PageHero kind="article" kicker={article.category.replaceAll('_', ' ')} title={<>Let's get<br /><em>that sorted.</em></>} subtitle="" />
-        <p className="article-question">{article.question || article.title}</p>
-        <div className="article-actions" aria-label="Answer actions">
-          <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label="Copy answer" title="Copy answer">
-            {busyAction === 'copy' ? <LoadingSpinner /> : <Copy size={18} />}
+        <div className="article-toolbar">
+          <p className="article-question">{article.question || article.title}</p>
+          <div className="article-actions" aria-label="Answer actions">
+          <button className="round-action" onClick={() => void copyArticle()} disabled={busyAction !== null} aria-label={copied ? 'Copied' : 'Copy answer'} title={copied ? 'Copied' : 'Copy answer'}>
+            {busyAction === 'copy' ? <LoadingSpinner /> : copied ? <Check size={18} /> : <Copy size={18} />}
           </button>
           <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
             {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
           </button>
+          </div>
         </div>
         <article className="surface answer-card" dangerouslySetInnerHTML={{ __html: sanitizeAnswer(article.answer_html || '<p>' + escapeHtml(article.answer || 'No answer text is available.') + '</p>') }} />
         {article.source?.url && <a className="surface source-card" href={article.source.url} data-external-link="true">
@@ -408,7 +425,7 @@ function AppContent() {
           <div className="profile-details">
             <strong>{getDisplayName(user)}</strong>
             <span>{user?.username ? '@' + user.username : 'Telegram account'}</span>
-            <small className="profile-user-id">ID · {user?.id?.toLocaleString() ?? '—'}</small>
+            <small className="profile-user-id">ID · {user?.id == null ? '—' : String(user.id)}</small>
           </div>
         </section>
         <section className="surface profile-links" aria-label="Developer and channel">
@@ -424,10 +441,10 @@ function AppContent() {
           </a>
         </section>
         <section className="surface profile-info" aria-label="Help Desk information">
-          <div className="info-row">
+          <a className="info-row info-row-link" href="https://t.me/TeleFQBot" data-external-link="true" aria-label="Open @TeleFQBot">
             <IconBadge className="badge-bot"><Bot size={17} /></IconBadge>
-            <span>Help Desk</span><strong>TeleFQBot</strong>
-          </div>
+            <span>Help Desk</span><strong>@TeleFQBot</strong><ArrowUpRight size={16} />
+          </a>
           <div className="info-row">
             <IconBadge className="badge-answers"><BookOpen size={17} /></IconBadge>
             <span>Answers</span><strong>{bootstrap?.total?.toLocaleString() ?? '—'}</strong>
@@ -444,6 +461,15 @@ function AppContent() {
       </main>}
       {toast && <div className="toast" role="status"><Check size={15} />{toast}</div>}
     </div>
+  )
+}
+
+function highlightQuery(value: string, query: string): React.ReactNode {
+  const term = query.trim()
+  if (!term) return value
+  const escaped = term.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&')
+  return value.split(new RegExp('(' + escaped + ')', 'ig')).map((part, index) =>
+    index % 2 === 1 ? <mark className="search-highlight" key={index}>{part}</mark> : part,
   )
 }
 
