@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
 import {
-  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check, Link2,
+  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check,
   ChevronRight, CircleHelp, Code2, Copy, Crown, Gift, Globe2, Headset, Images, Info,
   Layers, LifeBuoy, LoaderCircle, LockKeyhole, Megaphone, MessageCircle,
   Network, Newspaper, PhoneCall, RadioTower, Scale, Search, SearchX, Send,
@@ -33,10 +33,6 @@ function getStartParam() {
     const value = retrieveLaunchParams().tgWebAppStartParam
     return typeof value === 'string' ? value : ''
   } catch { return '' }
-}
-
-function miniAppDeepLink(startParam: string) {
-  return `https://t.me/TeleFQBot?startapp=${encodeURIComponent(startParam)}`
 }
 
 function vibrate(style: 'light' | 'medium' = 'light') {
@@ -318,23 +314,6 @@ function AppContent() {
     navigate('article')
   }
 
-  async function copyTopicLink(categoryId: string) {
-    try {
-      await copyTextToClipboard(miniAppDeepLink(`t_${categoryId}`))
-      notify('Topic link copied')
-      vibrate()
-    } catch { notify('Link could not be copied') }
-  }
-
-  async function copyArticleLink() {
-    if (!article) return
-    try {
-      await copyTextToClipboard(miniAppDeepLink(`q_${article.id}`))
-      notify('Question link copied')
-      vibrate()
-    } catch { notify('Link could not be copied') }
-  }
-
   async function copyArticle() {
     if (!article || busyAction) return
     setBusyAction('copy')
@@ -422,17 +401,12 @@ function AppContent() {
           <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
             {categories.map((category, index) => (
-              <div className="topic-card-wrap" key={category.id}>
-                <button className="topic-card pressable" onClick={() => void runSearch('', category)} disabled={searching}>
-                  <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
-                  <span className="topic-card-title">{category.title}</span>
-                  <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
-                  <ChevronRight className="topic-arrow" size={17} />
-                </button>
-                <button className="topic-share-action" onClick={() => void copyTopicLink(category.id)} aria-label={`Copy ${category.title} topic link`} title="Copy topic link">
-                  <Link2 size={16} />
-                </button>
-              </div>
+              <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
+                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
+                <span className="topic-card-title">{category.title}</span>
+                <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
+                <ChevronRight className="topic-arrow" size={17} />
+              </button>
             ))}
           </div>
         </section>
@@ -490,9 +464,6 @@ function AppContent() {
           </button>
           <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
             {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
-          </button>
-          <button className="round-action" onClick={() => void copyArticleLink()} aria-label="Copy question link" title="Copy question link">
-            <Link2 size={18} />
           </button>
           </div>
         </div>
