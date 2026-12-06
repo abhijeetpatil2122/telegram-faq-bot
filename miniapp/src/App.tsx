@@ -15,7 +15,7 @@ import { getFAQItem, loadBootstrap, plainAnswer, prepareShare, searchFAQs } from
 import { sanitizeAnswer } from './lib/sanitize'
 import type { BootstrapResponse, Category, FAQItem, TelegramUser } from './lib/types'
 
-type View = 'home' | 'topics' | 'results' | 'article' | 'profile'
+type View = 'home' | 'topics' | 'results' | 'article' | 'profile' | 'not-found'
 type HistoryEntry = { view: View; scrollY: number }
 
 function getSession() {
@@ -56,7 +56,7 @@ function LoadingSpinner({ size = 17 }: { size?: number }) {
   return <LoaderCircle className="spinner" size={size} aria-hidden="true" />
 }
 
-function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article' | 'profile' }) {
+function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article' | 'profile' | 'not-found' }) {
   const containerRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -105,7 +105,7 @@ function TgsAnimation({ kind }: { kind: 'home' | 'topics' | 'results' | 'article
 }
 
 function PageHero({ kind, kicker, title, subtitle }: {
-  kind: 'home' | 'topics' | 'results' | 'article' | 'profile'
+  kind: 'home' | 'topics' | 'results' | 'article' | 'profile' | 'not-found'
   kicker: string
   title: React.ReactNode
   subtitle: string
@@ -169,11 +169,13 @@ function AppContent() {
   const [searching, setSearching] = useState(false)
   const [busyAction, setBusyAction] = useState<'copy' | 'share' | null>(null)
   const [copied, setCopied] = useState(false)
+  const [copiedTopicId, setCopiedTopicId] = useState<string | null>(null)
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
   const requestId = useRef(0)
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const topicCopiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
   const user = session.user
   const initData = session.raw
 
@@ -235,7 +237,7 @@ function AppContent() {
     if (startParam.startsWith('q_')) {
       const itemId = startParam.slice(2)
       if (!itemId || itemId.length > 160 || !/^[A-Za-z0-9_-]+$/.test(itemId) || !initData) {
-        notify('This question link could not be opened')
+        navigate('not-found')
         return
       }
       let active = true
@@ -247,7 +249,7 @@ function AppContent() {
         setQuery('')
         setSelectedCategoryId(item.category)
         navigate('article')
-      }).catch(() => { if (active) notify('This question is no longer available') })
+      }).catch(() => { if (active) navigate('not-found') })
       return () => { active = false }
     }
     notify('This Help Desk link is not valid')
@@ -280,6 +282,7 @@ function AppContent() {
   useEffect(() => () => {
     if (toastTimer.current) clearTimeout(toastTimer.current)
     if (copiedTimer.current) clearTimeout(copiedTimer.current)
+    if (topicCopiedTimer.current) clearTimeout(topicCopiedTimer.current)
   }, [])
 
   async function runSearch(searchTerm: string, category: Category | null = null) {
@@ -327,6 +330,18 @@ function AppContent() {
       setCopied(false)
     } finally {
       setBusyAction(null)
+    }
+  }
+
+  async function copyTopicLink(category: Category) {
+    try {
+      await copyTextToClipboard(`https://t.me/TeleFQBot?startapp=t_${category.id}`)
+      setCopiedTopicId(category.id)
+      if (topicCopiedTimer.current) clearTimeout(topicCopiedTimer.current)
+      topicCopiedTimer.current = setTimeout(() => setCopiedTopicId(null), 1600)
+      vibrate()
+    } catch {
+      notify('Topic link could not be copied')
     }
   }
 
@@ -401,12 +416,17 @@ function AppContent() {
           <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
             {categories.map((category, index) => (
-              <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
-                <span className="topic-card-title">{category.title}</span>
-                <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
-                <ChevronRight className="topic-arrow" size={17} />
-              </button>
+              <div className="topic-card-wrap" key={category.id}>
+                <button className="topic-card pressable" onClick={() => void runSearch('', category)} disabled={searching}>
+                  <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
+                  <span className="topic-card-title">{category.title}</span>
+                  <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
+                  <ChevronRight className="topic-arrow" size={17} />
+                </button>
+                <button className="topic-copy-action" type="button" onClick={(event) => { event.stopPropagation(); void copyTopicLink(category) }} aria-label={copiedTopicId === category.id ? 'Topic link copied' : `Copy ${category.title} link`} title={copiedTopicId === category.id ? 'Copied' : 'Copy topic link'}>
+                  {copiedTopicId === category.id ? <Check size={15} /> : <Copy size={15} />}
+                </button>
+              </div>
             ))}
           </div>
         </section>
@@ -471,6 +491,16 @@ function AppContent() {
         {article.source?.url && <a className="surface source-card" href={article.source.url} data-external-link="true">
           <IconBadge className="badge-source"><Globe2 size={18} /></IconBadge><span><strong>{article.source.title || 'Read more'}</strong><small>Open the original page</small></span><ArrowUpRight size={18} />
         </a>}
+      </main>}
+
+      {view === 'not-found' && <main className="page page-not-found">
+        <section className="not-found-content">
+          <TgsAnimation kind="not-found" />
+          <span className="eyebrow">LINK UNAVAILABLE</span>
+          <h1>Question <em>not found.</em></h1>
+          <p>This question may have been removed or the link may be outdated.</p>
+          <button className="pill-button" onClick={goHome}>Back to Help Desk <ArrowRight size={16} /></button>
+        </section>
       </main>}
 
       {view === 'profile' && <main className="page">
