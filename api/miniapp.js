@@ -64,7 +64,7 @@ function preparedAnswerHtml(item){
   if(Buffer.byteLength(html,'utf8')>32768){
     const plain=String(item.answer??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const clipped=Buffer.from(plain).subarray(0,28500).toString('utf8');
-    html='<h2>'+htmlEscape(title)+'</h2><p>'+htmlEscape(clipped)+'</p>'+sourceMarkup;
+    html='<h2>'+htmlEscape(title)+'</h2><p>'+htmlEscape(clipped)+'</p>'+appButton+sourceMarkup;
   }
   return html;
 }
