@@ -46,6 +46,11 @@ function promoteExternalLinks(html){
     });
   }).join('');
 }
+function miniAppQuestionUrl(item){
+  const id=String(item.id??'');
+  if(!/^[A-Za-z0-9_-]{1,160}$/.test(id))return null;
+  return 'https://t.me/TeleFQBot?startapp=q_'+encodeURIComponent(id);
+}
 function preparedAnswerHtml(item){
   const title=String(item.question??item.title??'Telegram documentation');
   const category=item.category?'<blockquote><b>Category:</b> '+htmlEscape(String(item.category).replaceAll('_',' ').toLowerCase())+'</blockquote>':'';
@@ -53,11 +58,13 @@ function preparedAnswerHtml(item){
   const sourceTitle=String(item.source?.title??'Official Telegram source');
   const source=shareUrl(item.source?.url);
   const sourceMarkup=source?'<footer>Source: <tg-button type="url" style="primary" url="'+htmlEscape(source)+'">'+htmlEscape(sourceTitle)+'</tg-button></footer>':'<footer>Source: '+htmlEscape(sourceTitle)+'</footer>';
-  let html='<h2>❓ '+htmlEscape(title)+'</h2>'+category+'<details><summary>Answer</summary>'+answer+'</details><hr/>'+sourceMarkup;
+  const appUrl=miniAppQuestionUrl(item);
+  const appButton=appUrl?'<tg-button type="url" style="primary" url="'+htmlEscape(appUrl)+'">✦ Open in Help Desk</tg-button>':'';
+  let html='<h2>❓ '+htmlEscape(title)+'</h2>'+category+'<details><summary>Answer</summary>'+answer+'</details>'+appButton+'<hr/>'+sourceMarkup;
   if(Buffer.byteLength(html,'utf8')>32768){
     const plain=String(item.answer??'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
     const clipped=Buffer.from(plain).subarray(0,28500).toString('utf8');
-    html='<h2>'+htmlEscape(title)+'</h2><p>'+htmlEscape(clipped)+'</p>'+sourceMarkup;
+    html='<h2>'+htmlEscape(title)+'</h2><p>'+htmlEscape(clipped)+'</p>'+appButton+sourceMarkup;
   }
   return html;
 }
@@ -85,6 +92,13 @@ export default async function handler(req,res){
   try{
     const body=req.body&&typeof req.body==='object'?req.body:{}, user=validateInitData(body.initData);
     const {data,config}=stores();
+    if(body.action==='get-item'){
+      const itemId=typeof body.itemId==='string'?body.itemId.slice(0,160):'';
+      if(!/^[A-Za-z0-9_-]{1,160}$/.test(itemId))return res.status(400).json({ok:false,error:'Invalid FAQ entry ID.'});
+      const item=(data.items??[]).find(entry=>String(entry.id??'')===itemId);
+      if(!item)return res.status(404).json({ok:false,error:'This FAQ entry is no longer available.'});
+      return res.status(200).json({ok:true,item:publicItem(item)});
+    }
     if(body.action==='prepare-share'){
       const itemId=typeof body.itemId==='string'?body.itemId.slice(0,160):'';
       const item=(data.items??[]).find(entry=>String(entry.id??'')===itemId);

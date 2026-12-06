@@ -49,12 +49,18 @@ assert.equal(result.statusCode, 200)
 assert.ok(result.body.results.length > 0)
 assert.ok(result.body.results[0].source.url.startsWith('https://'))
 
+const knowledge = JSON.parse(fs.readFileSync(new URL('../../data/knowledge.json', import.meta.url), 'utf8'))
+const firstItem = knowledge.items[0]
+
 result = response()
 await handler({ method: 'POST', body: { query: '', category: 'NOT_A_CATEGORY', initData: initData() } }, result)
 assert.equal(result.statusCode, 400)
 
-const knowledge = JSON.parse(fs.readFileSync(new URL('../../data/knowledge.json', import.meta.url), 'utf8'))
-const firstItem = knowledge.items[0]
+result = response()
+await handler({ method: 'POST', body: { action: 'get-item', itemId: String(firstItem?.id ?? ''), initData: initData() } }, result)
+assert.equal(result.statusCode, 200)
+assert.equal(result.body.item.id, String(firstItem.id))
+
 const originalFetch = globalThis.fetch
 let preparedPayload = null
 globalThis.fetch = async (url, options) => {
@@ -74,6 +80,8 @@ try {
   assert.equal(preparedPayload.allow_channel_chats, true)
   assert.equal(preparedPayload.result.type, 'article')
   assert.ok(preparedPayload.result.input_message_content.rich_message.html.includes('Source:'))
+  assert.match(preparedPayload.result.input_message_content.rich_message.html, /startapp=q_/)
+  assert.match(preparedPayload.result.input_message_content.rich_message.html, /Open in Help Desk/)
 } finally {
   globalThis.fetch = originalFetch
 }
@@ -103,6 +111,15 @@ assert.match(app, /backButton\.show\(\)/)
 assert.match(app, /backButton\.hide\(\)/)
 assert.match(app, /settingsButton\.onClick\(\(\) => navigate\('profile'\)\)/)
 assert.doesNotMatch(app, /bottom-nav|NavItem|<button[^>]*>[^<]*Back/i)
+assert.match(app, /retrieveLaunchParams/)
+assert.match(app, /startParam\.startsWith\('t_'\)/)
+assert.match(app, /startParam\.startsWith\('q_'\)/)
+assert.match(app, /getFAQItem\(/)
+assert.match(app, /copyArticleLink\(/)
+assert.match(app, /copyTopicLink\(category\.id\)/)
+assert.match(app, /startapp=\$\{encodeURIComponent\(startParam\)\}/)
+assert.match(css, /\.topic-share-action/)
+assert.match(app, /startapp=/)
 assert.match(app, /safeShareMessage/)
 assert.match(app, /prepareShare\(/)
 assert.doesNotMatch(app, /switchInlineQuery/)
@@ -110,7 +127,7 @@ assert.match(app, /if \(!shared\.ok\) \{[\s\S]*?return/)
 assert.match(app, /notify\('Sharing cancelled'\)/)
 assert.match(app, /sanitizeAnswer\(/)
 assert.match(app, /copyTextToClipboard/)
-assert.doesNotMatch(app.slice(app.indexOf('async function copyArticle'), app.indexOf('async function shareArticle')), /notify\(/)
+assert.doesNotMatch(app.slice(app.indexOf('async function copyArticle()'), app.indexOf('async function shareArticle()')), /notify\(/)
 assert.match(app, /disabled=\{busyAction !== null\}/)
 assert.match(app, /<TgsAnimation/)
 assert.doesNotMatch(app, /function HeroArt|<HeroArt/)
@@ -191,6 +208,8 @@ assert.match(packageJson, /@fontsource\/inter/)
 assert.match(packageJson, /lucide-react/)
 assert.equal(JSON.parse(packageJson).dependencies['lottie-web'], '^5.13.0')
 assert.match(api, /savePreparedInlineMessage/)
+assert.match(api, /body\.action==='get-item'/)
+assert.match(api, /startapp=q_/)
 assert.match(sanitizer, /noopener noreferrer/)
 assert.match(sanitizer, /url\.protocol === 'https:'/)
 for (const asset of ['home.tgs', 'topics.tgs', 'results.tgs', 'articles.tgs', 'profile.tgs']) {

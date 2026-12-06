@@ -14,6 +14,9 @@ export function loadBootstrap(): Promise<BootstrapResponse> { return request<Boo
 export function searchFAQs(initData: string, query: string, category: string | null): Promise<SearchResponse> {
   return request<SearchResponse>('POST', { initData, query, category: category ?? '' })
 }
+export function getFAQItem(initData: string, itemId: string): Promise<FAQItem> {
+  return request<{ item: FAQItem }>('POST', { initData, action: 'get-item', itemId }).then((data) => data.item)
+}
 export function prepareShare(initData: string, itemId: string): Promise<{ prepared_message_id: string }> {
   return request<{ prepared_message_id: string }>('POST', { initData, action: 'prepare-share', itemId })
 }

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import React from 'react'
 import {
-  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check,
+  ArrowRight, ArrowUpRight, BookImage, BookOpen, Bot, BriefcaseBusiness, Check, Link2,
   ChevronRight, CircleHelp, Code2, Copy, Crown, Gift, Globe2, Headset, Images, Info,
   Layers, LifeBuoy, LoaderCircle, LockKeyhole, Megaphone, MessageCircle,
   Network, Newspaper, PhoneCall, RadioTower, Scale, Search, SearchX, Send,
@@ -9,9 +9,9 @@ import {
 } from 'lucide-react'
 import {
   backButton, copyTextToClipboard, hapticFeedback, isInitialized, openLink,
-  openTelegramLink, retrieveRawInitData, safeShareMessage, settingsButton, shareMessage,
+  openTelegramLink, retrieveLaunchParams, retrieveRawInitData, safeShareMessage, settingsButton, shareMessage,
 } from '@tma.js/sdk-react'
-import { loadBootstrap, plainAnswer, prepareShare, searchFAQs } from './lib/api'
+import { getFAQItem, loadBootstrap, plainAnswer, prepareShare, searchFAQs } from './lib/api'
 import { sanitizeAnswer } from './lib/sanitize'
 import type { BootstrapResponse, Category, FAQItem, TelegramUser } from './lib/types'
 
@@ -26,6 +26,17 @@ function getSession() {
   } catch {
     return { raw: '', user: undefined }
   }
+}
+
+function getStartParam() {
+  try {
+    const value = retrieveLaunchParams().tgWebAppStartParam
+    return typeof value === 'string' ? value : ''
+  } catch { return '' }
+}
+
+function miniAppDeepLink(startParam: string) {
+  return `https://t.me/TeleFQBot?startapp=${encodeURIComponent(startParam)}`
 }
 
 function vibrate(style: 'light' | 'medium' = 'light') {
@@ -146,6 +157,8 @@ function getDisplayName(user?: TelegramUser) {
 
 function AppContent() {
   const [session] = useState(getSession)
+  const [startParam] = useState(getStartParam)
+  const launchHandled = useRef(false)
   const [bootstrap, setBootstrap] = useState<BootstrapResponse | null>(null)
   const [view, setView] = useState<View>('home')
   const [history, setHistory] = useState<HistoryEntry[]>([])
@@ -214,6 +227,37 @@ function AppContent() {
   }, [notify])
 
   useEffect(() => {
+    if (!bootstrap || !startParam || launchHandled.current) return
+    launchHandled.current = true
+    if (startParam.startsWith('t_')) {
+      const categoryId = startParam.slice(2)
+      const category = bootstrap.categories.find((entry) => entry.id === categoryId)
+      if (category) void runSearch('', category)
+      else notify('This topic link is no longer available')
+      return
+    }
+    if (startParam.startsWith('q_')) {
+      const itemId = startParam.slice(2)
+      if (!itemId || itemId.length > 160 || !/^[A-Za-z0-9_-]+$/.test(itemId) || !initData) {
+        notify('This question link could not be opened')
+        return
+      }
+      let active = true
+      void getFAQItem(initData, itemId).then((item) => {
+        if (!active) return
+        setArticle(item)
+        setActiveCategory(bootstrap.categories.find((entry) => entry.id === item.category) ?? null)
+        setActiveQuery('')
+        setQuery('')
+        setSelectedCategoryId(item.category)
+        navigate('article')
+      }).catch(() => { if (active) notify('This question is no longer available') })
+      return () => { active = false }
+    }
+    notify('This Help Desk link is not valid')
+  }, [bootstrap, startParam, initData, navigate, notify])
+
+  useEffect(() => {
     if (!isInitialized() || !backButton.isSupported() || !backButton.isMounted()) return
     try {
       if (view !== 'home' || history.length > 0) backButton.show()
@@ -272,6 +316,23 @@ function AppContent() {
   function openArticle(item: FAQItem) {
     setArticle(item)
     navigate('article')
+  }
+
+  async function copyTopicLink(categoryId: string) {
+    try {
+      await copyTextToClipboard(miniAppDeepLink(`t_${categoryId}`))
+      notify('Topic link copied')
+      vibrate()
+    } catch { notify('Link could not be copied') }
+  }
+
+  async function copyArticleLink() {
+    if (!article) return
+    try {
+      await copyTextToClipboard(miniAppDeepLink(`q_${article.id}`))
+      notify('Question link copied')
+      vibrate()
+    } catch { notify('Link could not be copied') }
   }
 
   async function copyArticle() {
@@ -361,12 +422,17 @@ function AppContent() {
           <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
             {categories.map((category, index) => (
-              <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
-                <span className="topic-card-title">{category.title}</span>
-                <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
-                <ChevronRight className="topic-arrow" size={17} />
-              </button>
+              <div className="topic-card-wrap" key={category.id}>
+                <button className="topic-card pressable" onClick={() => void runSearch('', category)} disabled={searching}>
+                  <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
+                  <span className="topic-card-title">{category.title}</span>
+                  <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
+                  <ChevronRight className="topic-arrow" size={17} />
+                </button>
+                <button className="topic-share-action" onClick={() => void copyTopicLink(category.id)} aria-label={`Copy ${category.title} topic link`} title="Copy topic link">
+                  <Link2 size={16} />
+                </button>
+              </div>
             ))}
           </div>
         </section>
@@ -424,6 +490,9 @@ function AppContent() {
           </button>
           <button className="round-action" onClick={() => void shareArticle()} disabled={busyAction !== null} aria-label="Share answer" title="Share answer">
             {busyAction === 'share' ? <LoadingSpinner /> : <Share2 size={18} />}
+          </button>
+          <button className="round-action" onClick={() => void copyArticleLink()} aria-label="Copy question link" title="Copy question link">
+            <Link2 size={18} />
           </button>
           </div>
         </div>

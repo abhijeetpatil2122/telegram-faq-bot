@@ -147,6 +147,12 @@ function niceDescription(item) {
   return `${source}${section}${category} • Official documentation`.slice(0, 255);
 }
 
+function questionMiniAppUrl(item) {
+  const id = String(item.id ?? '');
+  if (!/^[A-Za-z0-9_-]{1,160}$/.test(id)) return null;
+  return `https://t.me/${DEFAULT_BOT_USERNAME}?startapp=q_${encodeURIComponent(id)}`;
+}
+
 function renderRichAnswer(item) {
   const title = item.question ?? item.title ?? 'Telegram documentation';
   const category = item.category
@@ -156,6 +162,7 @@ function renderRichAnswer(item) {
     `<h2>❓ ${htmlEscape(title)}</h2>`,
     category,
     `<details><summary>Answer</summary>${renderAnswerHtml(item)}</details>`,
+    questionMiniAppUrl(item) ? richUrlButton('✦ Open in Help Desk', questionMiniAppUrl(item), 'primary') : '',
     '<hr/>',
     sourceFooter(item)
   ].filter(Boolean).join('\n');
