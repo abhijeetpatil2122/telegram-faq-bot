@@ -49,12 +49,18 @@ assert.equal(result.statusCode, 200)
 assert.ok(result.body.results.length > 0)
 assert.ok(result.body.results[0].source.url.startsWith('https://'))
 
+const knowledge = JSON.parse(fs.readFileSync(new URL('../../data/knowledge.json', import.meta.url), 'utf8'))
+const firstItem = knowledge.items[0]
+
 result = response()
 await handler({ method: 'POST', body: { query: '', category: 'NOT_A_CATEGORY', initData: initData() } }, result)
 assert.equal(result.statusCode, 400)
 
-const knowledge = JSON.parse(fs.readFileSync(new URL('../../data/knowledge.json', import.meta.url), 'utf8'))
-const firstItem = knowledge.items[0]
+result = response()
+await handler({ method: 'POST', body: { action: 'get-item', itemId: String(firstItem?.id ?? ''), initData: initData() } }, result)
+assert.equal(result.statusCode, 200)
+assert.equal(result.body.item.id, String(firstItem.id))
+
 const originalFetch = globalThis.fetch
 let preparedPayload = null
 globalThis.fetch = async (url, options) => {
