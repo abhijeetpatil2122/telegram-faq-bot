@@ -97,6 +97,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .section-heading h2 { margin: 0; color: var(--text); font-size: 21px; font-weight: 700; letter-spacing: -.045em; }
 .text-action { display: inline-flex; align-items: center; gap: 5px; padding: 7px 0; border: 0; color: var(--link); background: transparent; font-size: 12px; font-weight: 650; cursor: pointer; }
 .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.topic-card-wrap { position: relative; min-width: 0; }
+.topic-share-action { position: absolute; top: 13px; right: 12px; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--surface-line); border-radius: 11px; color: var(--hint); background: var(--surface); cursor: pointer; }
+.topic-share-action:active { transform: scale(.96); }
 .topic-card { min-height: 132px; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px; border: 1px solid color-mix(in srgb, var(--surface-line) 75%, transparent); border-radius: 22px; background: var(--surface); text-align: left; cursor: pointer; }
 .topic-card:disabled, .topic-row:disabled { opacity: .58; cursor: default; }
 .icon-badge { width: 42px; height: 42px; flex: 0 0 42px; display: inline-grid; place-items: center; border: 0; border-radius: 14px; color: #ffffff; background: var(--badge-bg, #64748b); }
