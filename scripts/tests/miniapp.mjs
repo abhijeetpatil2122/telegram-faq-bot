@@ -22,7 +22,7 @@ function initData() {
     query_id: 'test-query',
     user: JSON.stringify({ id: 12345, first_name: 'Test' }),
   })
-  const check = [...params.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => key + '=' + value).join('\\n')
+  const check = [...params.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([key, value]) => key + '=' + value).join('\n')
   const secret = crypto.createHmac('sha256', 'WebAppData').update(process.env.BOT_TOKEN).digest()
   params.set('hash', crypto.createHmac('sha256', secret).update(check).digest('hex'))
   return params.toString()
