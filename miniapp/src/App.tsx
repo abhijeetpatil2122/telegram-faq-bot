@@ -499,7 +499,7 @@ function AppContent() {
           <span className="eyebrow">LINK UNAVAILABLE</span>
           <h1>Question <em>not found.</em></h1>
           <p>This question may have been removed or the link may be outdated.</p>
-          <button className="pill-button" onClick={goHome}>Back to Help Desk <ArrowRight size={16} /></button>
+          <button className="pill-button" onClick={goHome}>Return to Help Desk <ArrowRight size={16} /></button>
         </section>
       </main>}
 
