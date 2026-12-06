@@ -318,6 +318,14 @@ function AppContent() {
     navigate('article')
   }
 
+  async function copyTopicLink(categoryId: string) {
+    try {
+      await copyTextToClipboard(miniAppDeepLink(`t_${categoryId}`))
+      notify('Topic link copied')
+      vibrate()
+    } catch { notify('Link could not be copied') }
+  }
+
   async function copyArticleLink() {
     if (!article) return
     try {
@@ -414,12 +422,17 @@ function AppContent() {
           <div className="section-heading"><div><span className="eyebrow">EXPLORE</span><h2>Browse topics</h2></div></div>
           <div className="topic-grid">
             {categories.map((category, index) => (
-              <button className="topic-card pressable" key={category.id} onClick={() => void runSearch('', category)} disabled={searching}>
-                <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
-                <span className="topic-card-title">{category.title}</span>
-                <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
-                <ChevronRight className="topic-arrow" size={17} />
-              </button>
+              <div className="topic-card-wrap" key={category.id}>
+                <button className="topic-card pressable" onClick={() => void runSearch('', category)} disabled={searching}>
+                  <IconBadge className="topic-badge" style={topicBadgeStyle(index)}>{getCategoryIcon(category.id)}</IconBadge>
+                  <span className="topic-card-title">{category.title}</span>
+                  <span className="topic-card-meta">{category.count} {category.count === 1 ? 'answer' : 'answers'}</span>
+                  <ChevronRight className="topic-arrow" size={17} />
+                </button>
+                <button className="topic-share-action" onClick={() => void copyTopicLink(category.id)} aria-label={`Copy ${category.title} topic link`} title="Copy topic link">
+                  <Link2 size={16} />
+                </button>
+              </div>
             ))}
           </div>
         </section>
