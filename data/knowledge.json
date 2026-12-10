@@ -1,6 +1,6 @@
 {
   "schemaVersion": 3,
-  "generatedAt": "2026-12-09T11:25:42.891Z",
+  "generatedAt": "2026-12-10T03:04:08.770Z",
   "generator": "scripts/crawl/index.mjs",
   "sources": [
     {
@@ -49596,14 +49596,14 @@
       }
     },
     {
-      "id": "telegram-tos-mini-apps-06cdf75204eaa339e95c",
+      "id": "telegram-tos-mini-apps-0c746563e987ce66eb8f",
       "type": "terms",
       "category": "BOTS",
-      "title": "5.4. Conflicts of Rules",
-      "question": "5.4. Conflicts of Rules",
+      "title": "5.2. Conflicts of Rules",
+      "question": "5.2. Conflicts of Rules",
       "section": "5. Disclaimers",
       "aliases": [
-        "5.4. Conflicts of Rules",
+        "5.2. Conflicts of Rules",
         "5. Disclaimers",
         "bot",
         "bots",
@@ -49726,7 +49726,6 @@
         "directed",
         "towards",
         "respective",
-        "provideror",
         "bears",
         "responsibility",
         "whatsoever",
@@ -49738,8 +49737,8 @@
         "involved",
         "incur"
       ],
-      "answer": "Payments conducted or initiated through a MA are processed by a third-party payment provider, as agreed between you, the SP and the payment provider, which at times may coincide. Telegram does not handle, manage, oversee, verify or provide any sort of warranty over such transactions. Consequently, any disputes, claims, losses, misunderstandings, technical errors, or issues of any kind (both accidental and allegedly intentional) related to payments or transactions must be directed towards the respective payment provideror SP. Telegram bears no responsibility whatsoever and will not be a party to any payment-related disputes or discussions, nor is it liable for any losses or damages the parties involved may incur.",
-      "answer_html": "<p>Payments conducted or initiated through a MA are processed by a third-party payment provider, as agreed between you, the SP and the payment provider, which at times may coincide.</p>\n<p>Telegram does not handle, manage, oversee, verify or provide any sort of warranty over such transactions. Consequently, any disputes, claims, losses, misunderstandings, technical errors, or issues of any kind (both accidental and allegedly intentional) related to payments or transactions must be directed towards the respective payment provideror SP. Telegram bears no responsibility whatsoever and will not be a party to any payment-related disputes or discussions, nor is it liable for any losses or damages the parties involved may incur.</p>",
+      "answer": "Payments conducted or initiated through a MA are processed by a third-party payment provider, as agreed between you, the SP and the payment provider, which at times may coincide. Telegram does not handle, manage, oversee, verify or provide any sort of warranty over such transactions. Consequently, any disputes, claims, losses, misunderstandings, technical errors, or issues of any kind (both accidental and allegedly intentional) related to payments or transactions must be directed towards the respective payment provider or SP. Telegram bears no responsibility whatsoever and will not be a party to any payment-related disputes or discussions, nor is it liable for any losses or damages the parties involved may incur.",
+      "answer_html": "<p>Payments conducted or initiated through a MA are processed by a third-party payment provider, as agreed between you, the SP and the payment provider, which at times may coincide.</p>\n<p>Telegram does not handle, manage, oversee, verify or provide any sort of warranty over such transactions. Consequently, any disputes, claims, losses, misunderstandings, technical errors, or issues of any kind (both accidental and allegedly intentional) related to payments or transactions must be directed towards the respective payment provider or SP. Telegram bears no responsibility whatsoever and will not be a party to any payment-related disputes or discussions, nor is it liable for any losses or damages the parties involved may incur.</p>",
       "source": {
         "id": "telegram-tos-mini-apps",
         "title": "Terms of Service for Telegram Mini Apps (Users)",
@@ -50123,14 +50122,14 @@
       }
     },
     {
-      "id": "telegram-tos-mini-apps-b06a3590f14dff697d52",
+      "id": "telegram-tos-mini-apps-b6a86ddaa50aed31fdb1",
       "type": "terms",
       "category": "BOTS",
-      "title": "5.3. Indemnity",
-      "question": "5.3. Indemnity",
+      "title": "5.1. Indemnity",
+      "question": "5.1. Indemnity",
       "section": "5. Disclaimers",
       "aliases": [
-        "5.3. Indemnity",
+        "5.1. Indemnity",
         "5. Disclaimers",
         "bot",
         "bots",
